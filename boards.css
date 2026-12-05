@@ -1180,6 +1180,26 @@ body[data-board-type="notice"] .row-link:hover {
   text-decoration: underline;
 }
 
+body[data-board-type="notice"] .inline-post-row > td {
+  padding: 0;
+  background: #f7f9fc;
+  border-bottom: 1px solid var(--board-line);
+}
+
+body[data-board-type="notice"] .inline-post-row .post-view {
+  margin: 0;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 24px 26px 28px;
+}
+
+body[data-board-type="notice"] .row-link[aria-expanded="true"] {
+  color: var(--board-primary);
+  text-decoration: underline;
+  text-underline-offset: 4px;
+}
+
 .post-view-actions {
   display: flex;
   gap: 8px;

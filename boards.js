@@ -3,6 +3,7 @@ const SHARED_ADMIN_KEY = "signature-admin-auth";
 const SHARED_ADMIN_LOGOUT_KEY = "signature-admin-logged-out";
 
 const body = document.body;
+const isNoticeBoard = body.dataset.boardType === "notice";
 const boardSeedTag = document.getElementById("board-seed");
 const boardList = document.querySelector(".board-list");
 const boardCount = document.querySelector(".board-count");
@@ -15,6 +16,7 @@ const postView = document.querySelector(".post-view");
 const postViewMeta = document.querySelector(".post-view-meta");
 const postViewTitle = document.querySelector(".post-view-title");
 const postViewBody = document.querySelector(".post-view-body");
+const postViewHome = postView?.parentElement;
 const postDelete = document.querySelector(".post-delete");
 const postEdit = document.querySelector(".post-edit");
 const adminPanel = document.querySelector(".board-admin-panel");
@@ -208,7 +210,30 @@ function resetWriteForm() {
   updateNoticeWriteUi();
 }
 
+function removeInlinePostRow() {
+  const detailRow = postView?.closest(".inline-post-row");
+  if (!detailRow) return;
+  postViewHome?.appendChild(postView);
+  detailRow.remove();
+}
+
+function placeNoticePostInline(postId) {
+  if (!isNoticeBoard) return;
+  const button = Array.from(boardList.querySelectorAll(".row-link")).find((item) => item.dataset.postId === postId);
+  if (!button) return;
+  boardList.querySelectorAll(".row-link").forEach((item) => item.setAttribute("aria-expanded", String(item === button)));
+  removeInlinePostRow();
+  const detailRow = document.createElement("tr");
+  detailRow.className = "inline-post-row";
+  const detailCell = document.createElement("td");
+  detailCell.colSpan = 4;
+  detailCell.appendChild(postView);
+  detailRow.appendChild(detailCell);
+  button.closest("tr")?.after(detailRow);
+}
+
 function renderList() {
+  removeInlinePostRow();
   boardList.innerHTML = "";
   boardCount.textContent = `총 ${postsCache.length}건`;
   emptyBox.classList.toggle("hidden", postsCache.length > 0);
@@ -226,8 +251,18 @@ function renderList() {
 
   boardList.querySelectorAll(".row-link").forEach((button) => {
     button.addEventListener("click", () => {
+      if (isNoticeBoard && currentPostId === button.dataset.postId && !postView.classList.contains("hidden")) {
+        postView.classList.add("hidden");
+        removeInlinePostRow();
+        currentPostId = null;
+        button.setAttribute("aria-expanded", "false");
+        updateUrl("");
+        scheduleHeightSync();
+        return;
+      }
       openPost(button.dataset.postId);
     });
+    if (isNoticeBoard) button.setAttribute("aria-expanded", "false");
   });
 
   scheduleHeightSync();
@@ -328,6 +363,8 @@ async function openPost(postId) {
   const post = findPost(postId);
   if (!post) return;
   renderPost(post);
+  placeNoticePostInline(post.id);
+  scheduleHeightSync();
 }
 
 function startEditPost() {
