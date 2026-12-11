@@ -5,7 +5,7 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background: rgba(23, 12, 16, 0.68);
+  background: #25272d;
   opacity: 0;
   visibility: hidden;
   transition: opacity 180ms ease, visibility 180ms ease;
@@ -87,6 +87,13 @@
 
 body.xmas-popup-open {
   overflow: hidden;
+}
+
+/* The mobile mirror pages use a fixed 1280px layout that is scaled down by
+   the browser. Use a larger CSS width there so the popup stays prominent on
+   the physical phone screen. */
+body.pc-mobile-mirror .xmas-popup__dialog {
+  width: min(1100px, calc(100% - 48px));
 }
 
 @media (max-width: 640px) {
