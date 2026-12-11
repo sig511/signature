@@ -5,7 +5,8 @@
   display: grid;
   place-items: center;
   padding: 24px;
-  background: #25272d;
+  background: rgba(13, 22, 34, 0.7);
+  backdrop-filter: grayscale(0.25) brightness(0.82);
   opacity: 0;
   visibility: hidden;
   transition: opacity 180ms ease, visibility 180ms ease;
