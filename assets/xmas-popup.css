@@ -1,0 +1,120 @@
+.xmas-popup {
+  position: fixed;
+  inset: 0;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: rgba(23, 12, 16, 0.68);
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 180ms ease, visibility 180ms ease;
+}
+
+.xmas-popup.is-open {
+  opacity: 1;
+  visibility: visible;
+}
+
+.xmas-popup__dialog {
+  position: relative;
+  width: min(720px, 100%);
+  overflow: hidden;
+  border: 1px solid rgba(255, 255, 255, 0.72);
+  border-radius: 14px;
+  background: #fff;
+  box-shadow: 0 26px 80px rgba(0, 0, 0, 0.42);
+  transform: translateY(12px) scale(0.985);
+  transition: transform 180ms ease;
+}
+
+.xmas-popup.is-open .xmas-popup__dialog {
+  transform: translateY(0) scale(1);
+}
+
+.xmas-popup__image {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.xmas-popup__close {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 999px;
+  background: rgba(77, 10, 27, 0.88);
+  color: #fff;
+  font: 400 30px/1 Arial, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 3px 12px rgba(0, 0, 0, 0.28);
+}
+
+.xmas-popup__close:hover,
+.xmas-popup__close:focus-visible {
+  background: #7d0928;
+  outline: 3px solid rgba(255, 211, 80, 0.85);
+  outline-offset: 2px;
+}
+
+.xmas-popup__footer {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px 14px;
+  background: #fff;
+}
+
+.xmas-popup__today {
+  border: 0;
+  background: transparent;
+  color: #5d1528;
+  font: 600 14px/1.4 "Noto Sans KR", sans-serif;
+  cursor: pointer;
+}
+
+.xmas-popup__today:hover,
+.xmas-popup__today:focus-visible {
+  text-decoration: underline;
+  outline: 2px solid #8d1734;
+  outline-offset: 3px;
+}
+
+body.xmas-popup-open {
+  overflow: hidden;
+}
+
+@media (max-width: 640px) {
+  .xmas-popup {
+    padding: 12px;
+  }
+
+  .xmas-popup__dialog {
+    border-radius: 10px;
+  }
+
+  .xmas-popup__close {
+    top: 8px;
+    right: 8px;
+    width: 36px;
+    height: 36px;
+    font-size: 26px;
+  }
+
+  .xmas-popup__footer {
+    justify-content: center;
+    padding: 9px 10px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .xmas-popup,
+  .xmas-popup__dialog {
+    transition: none;
+  }
+}
