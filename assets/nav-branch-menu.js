@@ -271,6 +271,11 @@ document.addEventListener("DOMContentLoaded", () => {
       // layout. Let their top-level links navigate immediately instead of
       // consuming the first tap only to open the dropdown.
       if (document.body.classList.contains("pc-mobile-mirror")) {
+        topLink.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          window.location.assign(topLink.href);
+        });
         return;
       }
 
